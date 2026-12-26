@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="index, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://api-monmenu.powerexpertsconnect.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#F07A12">
+<title>Supprimer mon compte – Mon Menu</title>
+<link rel="icon" href="logo.png" type="image/png">
+<style>
+  :root {
+    --navy:#1D2B4F; --navy-2:#2B3A63; --texte:#33405F; --gris:#7A8296;
+    --orange:#F07A12; --orange-clair:#FF9A2E; --orange-fonce:#E4560C;
+    --rose:#FDE6E3; --rose-bord:#F6B9B2; --rouge:#E2301B; --vert:#1B7F3B; --fond:#FFF9F4;
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--fond); color:var(--texte); font-family:"Nunito","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif; line-height:1.55; }
+  [hidden] { display:none !important; }
+  svg.icone { width:1em; height:1em; fill:currentColor; flex:none; }
+
+  /* ---------- En-tête ---------- */
+  .entete { position:relative; background:#fff; padding:14px 16px 44px; overflow:hidden; }
+  .entete-contenu { position:relative; z-index:2; max-width:980px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .marque { display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit; min-width:0; }
+  .marque img { width:64px; height:64px; flex:none; }
+  .marque .trait { width:2px; align-self:stretch; background:var(--orange); opacity:.85; margin:6px 2px; border-radius:2px; }
+  .marque .nom { display:block; font-size:1.7rem; font-weight:800; color:var(--navy); line-height:1.05; letter-spacing:-.3px; }
+  .marque .nom b { color:var(--orange); font-weight:800; }
+  .marque .slogan { display:block; font-style:italic; font-size:.82rem; color:var(--texte); margin-top:2px; }
+  .aide { position:relative; flex:none; }
+  .aide summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:6px; font-weight:700; color:var(--navy); font-size:.95rem; padding:8px 4px; }
+  .aide summary::-webkit-details-marker { display:none; }
+  .aide .icone-user { font-size:1.5rem; }
+  .aide .liste { position:absolute; right:0; top:100%; min-width:230px; background:#fff; border-radius:14px; box-shadow:0 8px 24px rgba(29,43,79,.18); padding:6px; z-index:5; }
+  .aide .liste a { display:block; padding:10px 12px; border-radius:10px; color:var(--navy); text-decoration:none; font-weight:600; font-size:.95rem; }
+  .aide .liste a:hover, .aide .liste a:focus { background:#FFF1E6; }
+  .vague-haut { position:absolute; left:0; right:0; bottom:0; width:100%; height:64px; z-index:1; }
+
+  /* ---------- Carte principale ---------- */
+  main { max-width:620px; margin:-26px auto 0; padding:0 14px 28px; position:relative; z-index:3; }
+  .carte { background:#fff; border-radius:30px; box-shadow:0 10px 34px rgba(29,43,79,.12); padding:20px 18px 24px; text-align:center; }
+  .illustration { width:min(230px,62%); height:auto; display:block; margin:0 auto; }
+  h1 { margin:4px 0 4px; color:var(--navy); font-size:clamp(1.75rem,7vw,2.3rem); font-weight:800; letter-spacing:-.5px; line-height:1.1; }
+  .sous-titre { display:inline-block; margin:0 0 18px; font-size:1.15rem; color:var(--texte); position:relative; padding-bottom:10px; }
+  .sous-titre::after { content:""; position:absolute; left:12%; right:12%; bottom:0; height:4px; border-radius:4px; background:linear-gradient(90deg,transparent,var(--orange),transparent); }
+  .alerte { display:flex; align-items:center; gap:14px; text-align:left; background:var(--rose); border:2px solid var(--rose-bord); border-radius:18px; padding:14px 16px; margin:0 0 18px; color:#3A2A2A; font-weight:600; }
+  .alerte .icone { font-size:2.4rem; color:var(--rouge); }
+  .alerte .barre { width:2px; align-self:stretch; background:var(--rouge); border-radius:2px; }
+  .champ { position:relative; margin:0 0 14px; text-align:left; }
+  .champ .icone-gauche { position:absolute; left:18px; top:50%; transform:translateY(-50%); font-size:1.55rem; color:var(--orange); pointer-events:none; }
+  .champ input { width:100%; height:62px; padding:0 54px 0 56px; font:inherit; font-size:1.05rem; color:var(--navy); background:#fff; border:2px solid #E6E1DC; border-radius:22px; }
+  .champ input::placeholder { color:#8A90A2; }
+  .champ input:focus { outline:none; border-color:var(--orange); box-shadow:0 0 0 4px rgba(240,122,18,.16); }
+  .bascule { position:absolute; right:10px; top:50%; transform:translateY(-50%); width:44px; height:44px; display:grid; place-items:center; background:none; border:0; cursor:pointer; color:#6F7689; font-size:1.55rem; border-radius:50%; margin:0; padding:0; }
+  .bascule:focus-visible { outline:2px solid var(--orange); }
+  .aide-champ { display:block; margin:-6px 6px 12px; color:var(--gris); font-size:.85rem; text-align:left; }
+  .confirmation { display:flex; align-items:flex-start; gap:12px; text-align:left; margin:6px 2px 18px; font-size:.95rem; color:var(--navy); cursor:pointer; }
+  .confirmation input { width:22px; height:22px; margin:2px 0 0; accent-color:var(--orange-fonce); flex:none; }
+  .boutons { display:grid; grid-template-columns:1fr 1.45fr; gap:12px; }
+  .btn { display:flex; align-items:center; justify-content:center; gap:10px; height:62px; padding:0 12px; font:inherit; font-size:1.02rem; font-weight:800; border-radius:999px; cursor:pointer; border:2px solid var(--orange); line-height:1.1; }
+  .btn .icone { font-size:1.45rem; }
+  .btn-annuler { background:#fff; color:var(--orange-fonce); }
+  .btn-supprimer { background:linear-gradient(180deg,var(--orange-clair),var(--orange-fonce)); color:#fff; border-color:transparent; box-shadow:0 6px 16px rgba(228,86,12,.35); }
+  .btn[disabled] { opacity:.65; cursor:wait; }
+  .message { display:none; margin:16px 0 0; padding:13px 14px; border-radius:14px; text-align:left; font-weight:600; }
+  .message.erreur { display:block; background:var(--rose); color:#A3200F; border:2px solid var(--rose-bord); }
+  .message.succes { display:block; background:#E6F4EA; color:var(--vert); border:2px solid #BFE3C9; }
+  .message.info { display:block; background:#EEF1F8; color:var(--navy); border:2px solid #D5DBEA; }
+
+  /* ---------- Informations ---------- */
+  .infos { margin-top:20px; display:grid; gap:14px; }
+  .bloc { background:#fff; border-radius:20px; padding:16px 18px; box-shadow:0 3px 14px rgba(29,43,79,.07); }
+  .bloc h2 { margin:0 0 8px; font-size:1.08rem; color:var(--orange-fonce); font-weight:800; }
+  .bloc ul { margin:0; padding-left:1.15em; } .bloc li { margin:.3em 0; }
+  .bloc p { margin:.3em 0; }
+  .bloc a { color:var(--orange-fonce); font-weight:700; }
+  .petit { color:var(--gris); font-size:.9rem; text-align:center; margin:4px 0 0; }
+  .petit a { color:var(--orange-fonce); }
+
+  /* ---------- Pied de page ---------- */
+  .pied { position:relative; margin-top:34px; color:#fff; text-align:center; background:var(--navy); padding:6px 16px 28px; }
+  .pied .vague-bas { position:absolute; left:0; right:0; top:-58px; width:100%; height:60px; display:block; }
+  .pied .script { margin:10px 0 4px; font-family:"Segoe Script","Brush Script MT","Lucida Handwriting","Snell Roundhand",cursive; font-style:italic; font-size:1.5rem; line-height:1.3; }
+  .pied .trait-orange { width:150px; height:4px; margin:6px auto 12px; border-radius:4px; background:linear-gradient(90deg,transparent,var(--orange),transparent); }
+  .pied nav { font-size:.9rem; opacity:.92; } .pied a { color:#fff; }
+  .pied .cloche { position:absolute; right:14px; top:-22px; width:84px; height:auto; opacity:.9; }
+
+  @media (max-width:420px) {
+    .marque img { width:54px; height:54px; } .marque .nom { font-size:1.4rem; } .marque .slogan { font-size:.7rem; }
+    .boutons { grid-template-columns:1fr; } .btn { height:58px; } .aide span.libelle { display:none; }
+  }
+  @media (min-width:700px) { .entete { padding-bottom:56px; } main { margin-top:-34px; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="degrade-orange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFB45E"/><stop offset=".55" stop-color="#F58A1F"/><stop offset="1" stop-color="#E4560C"/></linearGradient>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></symbol>
+  </defs>
+</svg>
+
+<header class="entete">
+  <div class="entete-contenu">
+    <a class="marque" href="confidentialite.html" aria-label="Mon Menu">
+      <img src="logo.png" width="64" height="64" alt="Logo Mon Menu">
+      <span class="trait" aria-hidden="true"></span>
+      <span><span class="nom"><span style="color:var(--navy)">Mon</span> <b>Menu</b></span><span class="slogan">Commandez. Savourez. Partagez.</span></span>
+    </a>
+    <details class="aide">
+      <summary><svg class="icone icone-user"><use href="#i-user"/></svg><span class="libelle">Aide</span><svg class="icone"><use href="#i-chevron"/></svg></summary>
+      <div class="liste">
+        <a href="confidentialite.html">Politique de confidentialité</a>
+        <a href="mailto:contactmonmenubf@gmail.com?subject=Suppression%20de%20mon%20compte%20Mon%20Menu">Nous contacter</a>
+      </div>
+    </details>
+  </div>
+  <svg class="vague-haut" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,40 C260,22 640,34 980,22 C1180,14 1330,2 1440,-8 L1440,64 L1100,64 C1200,44 1320,36 1440,30 C1300,40 1160,46 980,50 C640,60 260,56 0,64 Z" fill="url(#degrade-orange)"/>
+    <path d="M0,46 C260,30 640,42 980,32 C1180,26 1330,16 1440,8 L1440,24 C1330,30 1180,42 980,48 C640,60 260,52 0,60 Z" fill="#F58A1F" opacity=".35"/>
+  </svg>
+</header>
+
+<main>
+  <section class="carte" id="zone-formulaire">
+    <svg class="illustration" viewBox="0 0 220 150" role="img" aria-label="Corbeille">
+      <path d="M38 96 C16 58 62 16 112 20 C168 18 208 54 192 100 C182 130 142 142 106 140 C70 142 50 126 38 96Z" fill="#FDE6D3"/>
+      <path d="M58 92 C48 66 80 40 116 42 C152 40 176 66 168 92 C160 116 132 124 108 122 C84 124 66 114 58 92Z" fill="#FFEFE2"/>
+      <ellipse cx="112" cy="137" rx="72" ry="7" fill="#F2D6C0"/>
+      <path d="M30 120 C20 96 30 70 52 60 C60 82 52 108 30 120Z" fill="#F7A445"/>
+      <path d="M46 126 C50 104 64 90 82 88 C80 106 66 120 46 126Z" fill="#EE8420"/>
+      <path d="M82 54 H142 L135 128 Q134 135 127 135 H96 Q89 135 88 128 Z" fill="#33426B"/>
+      <rect x="75" y="45" width="72" height="12" rx="6" fill="#2A3659"/>
+      <path d="M99 45 V38 Q99 32 106 32 H116 Q123 32 123 38 V45" fill="none" stroke="#2A3659" stroke-width="6" stroke-linecap="round"/>
+      <use href="#i-trash" x="96" y="66" width="30" height="30" fill="#fff"/>
+      <circle cx="138" cy="113" r="21" fill="#F2681A" stroke="#fff" stroke-width="3"/>
+      <path d="M130 105 L146 121 M146 105 L130 121" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <path d="M152 54 L163 41 M164 64 L178 60 M147 42 L151 30" stroke="#F2681A" stroke-width="4" stroke-linecap="round" fill="none"/>
+    </svg>
+
+    <h1>Supprimer mon compte</h1>
+    <p class="sous-titre">Cette action est irréversible.</p>
+
+    <div class="alerte">
+      <svg class="icone" aria-hidden="true"><use href="#i-warning"/></svg>
+      <span class="barre" aria-hidden="true"></span>
+      <span>Vos données seront définitivement supprimées après confirmation.</span>
+    </div>
+
+    <form id="formulaire" novalidate autocomplete="off">
+      <div class="champ">
+        <svg class="icone icone-gauche" aria-hidden="true"><use href="#i-phone"/></svg>
+        <input id="telephone" name="telephone" type="tel" inputmode="tel" autocomplete="username" placeholder="Numéro de téléphone" aria-label="Numéro de téléphone du compte" required>
+      </div>
+      <span class="aide-champ">Le numéro du compte, avec l'indicatif (ex. +226 70 00 00 00).</span>
+
+      <div class="champ">
+        <svg class="icone icone-gauche" aria-hidden="true"><use href="#i-lock"/></svg>
+        <input id="mot-de-passe" name="mot-de-passe" type="password" autocomplete="current-password" placeholder="Mot de passe" aria-label="Mot de passe" required>
+        <button type="button" class="bascule" id="bascule" aria-label="Afficher le mot de passe" aria-pressed="false">
+          <svg class="icone" id="oeil-ferme" aria-hidden="true"><use href="#i-eye-off"/></svg>
+          <svg class="icone" id="oeil-ouvert" aria-hidden="true" hidden><use href="#i-eye"/></svg>
+        </button>
+      </div>
+
+      <label class="confirmation" for="confirmation">
+        <input id="confirmation" type="checkbox">
+        <span>Je comprends que la suppression de mon compte est <strong>définitive et irréversible</strong>.</span>
+      </label>
+
+      <div class="boutons">
+        <button type="button" class="btn btn-annuler" id="annuler"><svg class="icone" aria-hidden="true"><use href="#i-arrow-left"/></svg><span>Annuler</span></button>
+        <button type="submit" class="btn btn-supprimer" id="bouton"><svg class="icone" aria-hidden="true"><use href="#i-trash"/></svg><span id="libelle-bouton">Supprimer mon compte</span></button>
+      </div>
+      <div id="message" class="message" role="alert" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <div class="infos">
+    <section class="bloc">
+      <h2>Ce qui est supprimé</h2>
+      <ul>
+        <li>Votre nom, téléphone, adresse e-mail, ville et secteur.</li>
+        <li>Votre mot de passe et toutes vos sessions de connexion.</li>
+        <li>Vos photos et, le cas échéant, vos pièces d'identité.</li>
+        <li>Les adresses de livraison, coordonnées GPS et téléphones enregistrés sur vos commandes, ainsi que les instructions que vous y avez écrites.</li>
+        <li>Le texte de vos avis, vos notifications, votre panier, vos favoris et vos codes de vérification.</li>
+        <li>Compte restaurant : la fiche du restaurant (contacts, adresse, images) n'est plus visible et ses plats ne sont plus proposés.</li>
+      </ul>
+    </section>
+    <section class="bloc">
+      <h2>Ce qui est conservé</h2>
+      <p>Pour des raisons comptables et de gestion des litiges, l'historique des commandes et des paiements (montants, dates, statuts, références) est conservé pendant <strong>5 ans</strong>, sous forme <strong>anonyme</strong> : il n'est plus rattaché à une personne identifiable. Les notes données aux restaurants sont conservées sans votre nom.</p>
+    </section>
+    <section class="bloc">
+      <h2>Avant de supprimer</h2>
+      <ul>
+        <li>La suppression est <strong>refusée tant qu'une commande ou une livraison est en cours</strong>. Réessayez une fois qu'elle est terminée.</li>
+        <li>Après la suppression, vous pouvez créer un nouveau compte avec le même numéro, mais vous ne retrouverez pas votre historique.</li>
+      </ul>
+    </section>
+    <section class="bloc">
+      <h2>Vous ne pouvez pas vous connecter ?</h2>
+      <p>Si vous avez oublié votre mot de passe, réinitialisez-le depuis l'application Mon Menu (« Mot de passe oublié »), puis revenez sur cette page. Si vous n'avez plus accès à l'application, écrivez-nous à <a href="mailto:contactmonmenubf@gmail.com?subject=Suppression%20de%20mon%20compte%20Mon%20Menu">contactmonmenubf@gmail.com</a> en indiquant le numéro de téléphone du compte. Nous pourrons vous demander de confirmer votre identité, puis nous supprimerons le compte dans un délai maximal de 30 jours.</p>
+    </section>
+    <p class="petit">Pour en savoir plus sur l'utilisation et la conservation de vos données, consultez notre <a href="confidentialite.html">politique de confidentialité</a>.</p>
+  </div>
+</main>
+
+<footer class="pied">
+  <svg class="vague-bas" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,34 C240,6 560,44 900,22 C1120,8 1300,6 1440,16 L1440,60 L0,60 Z" fill="#1D2B4F"/>
+    <path d="M0,28 C240,0 560,38 900,16 C1120,2 1300,0 1440,10 L1440,17 C1300,7 1120,9 900,23 C560,45 240,7 0,35 Z" fill="url(#degrade-orange)"/>
+  </svg>
+  <svg class="cloche" viewBox="0 0 120 64" aria-hidden="true">
+    <path d="M14 46 C14 24 34 10 60 10 C86 10 106 24 106 46 Z" fill="#F58A1F"/>
+    <rect x="6" y="46" width="108" height="8" rx="4" fill="#E4560C"/>
+    <circle cx="60" cy="8" r="5" fill="#F58A1F"/>
+  </svg>
+  <p class="script">Mon Menu, toujours à vos côtés !</p>
+  <div class="trait-orange"></div>
+  <nav><a href="confidentialite.html">Politique de confidentialité</a> · <a href="mailto:contactmonmenubf@gmail.com">Contact</a> · Banfora, Burkina Faso</nav>
+</footer>
+
+<script src="suppression-compte.js"></script>
+</body>
+</html>
